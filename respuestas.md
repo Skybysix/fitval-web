@@ -10,3 +10,17 @@ En vez de aparecer un error 404 la página sigue mostrando hola, fitval. Sin el 
 
 El temporizador seguiría activo aunque el componente hubiera desaparecido e intentaría actualizar su estado.
 La limpieza con clearTimeout lo cancela y evita que siga ejecutándose innecesariamente.
+
+## Pregunta 3
+
+3. ¿qué pasa con el texto del buscador al recargar y al ir atrás? ¿Pasaría lo mismo si activity fuera un useState?
+
+Al recargar la página, el texto del buscador se mantiene porque está guardado en la URL mediante useSearchParams.
+
+Al pulsar Atrás, el navegador recupera la URL anterior y el buscador muestra el texto que tenía en ese momento.
+
+## Pregunta 4
+
+4. ¿cuántas peticiones salen la segunda vez? ¿Por qué? (Apunte 04, apartado 5, "La caché".)
+
+La segunda vez deberían salir 0 peticiones nuevas, si RTK Query conserva en caché el resultado de la búsqueda spin porque RTK Query guarda los resultados de las consultas
