@@ -1,6 +1,6 @@
 
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { GymClass } from "./types";
+import type { GymClass, User } from "./types";
 
 export const api = createApi({
   reducerPath: "api",
@@ -23,8 +23,22 @@ export const api = createApi({
       query: (id) => `/classes/${id}`,
       providesTags: ["Class"],
     }),
+
+    // GET /users/1 (simula el endpoint /me)
+    getMe: builder.query<User, string>({
+      query: (token) => `/users/${token.replace("token-fake-", "")}`,
+      transformResponse: (response: User & { password: string }) => {
+        const { password: _password, ...user } = response;
+        return user;
+      },
+    }),
   }),
 });
 
 // Hooks generados automáticamente por RTK Query
-export const { useGetClassesQuery, useGetClassQuery } = api;
+export const {
+  useGetClassesQuery,
+  useGetClassQuery,
+  useGetMeQuery,
+  useLazyGetMeQuery,
+} = api;
