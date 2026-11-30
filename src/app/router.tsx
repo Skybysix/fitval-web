@@ -1,3 +1,4 @@
+
 import { createBrowserRouter } from "react-router";
 import { Layout } from "../components/layout/Layout";
 import { NotFoundPage } from "../components/layout/NotFoundPage";
@@ -17,10 +18,15 @@ export const router = createBrowserRouter([
       { index: true, element: <PlansPage /> },
       { path: "classes", element: <ClassesPage /> },
       { path: "classes/:id", element: <ClassDetailPage /> },
-      { path: "*", element: <NotFoundPage /> },
       { path: "login", element: <LoginPage /> },
       { path: "register", element: <RegisterPage /> },
-      
+      {
+        element: <ProtectedRoute role="staff" />,
+        children: [
+          { path: "staff", element: <StaffPage /> },
+        ],
+      },
+      { path: "*", element: <NotFoundPage /> },
     ],
   },
 ]);
