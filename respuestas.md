@@ -23,4 +23,10 @@ Al pulsar Atrás, el navegador recupera la URL anterior y el buscador muestra el
 
 4. ¿cuántas peticiones salen la segunda vez? ¿Por qué? (Apunte 04, apartado 5, "La caché".)
 
-La segunda vez deberían salir 0 peticiones nuevas, si RTK Query conserva en caché el resultado de la búsqueda spin porque RTK Query guarda los resultados de las consultas
+La segunda vez deberían salir 0 peticiones nuevas, si RTK Query conserva en caché el resultado de la búsqueda spin porque RTK Query guarda los resultados de las consultas.
+
+## Pregunta 5
+
+5. ¿sigues dentro después de recargar? ¿Qué hay guardado en localStorage? ¿Por qué ese token no le serviría a una API de verdad?
+
+Sí, sigo dentro después de recargar. El token se guarda en localStorage y se recupera al iniciar Redux. No serviría para una API real porque es un token simulado, no está firmado ni validado por el backend.
