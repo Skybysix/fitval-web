@@ -1,32 +1,88 @@
-# React + TypeScript + Vite
+# FitVal — Aplicación web del gimnasio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación web desarrollada con React, TypeScript, Redux Toolkit y Vite para gestionar los planes y las clases de un gimnasio.
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js
+- npm
 
-## React Compiler
+## Instalación
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Clona el repositorio y ejecuta:
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Arrancar el proyecto
+
+Necesitas dos terminales abiertas en la carpeta del proyecto.
+
+**Terminal 1 — API (json-server)**
+
+```bash
+npm run api
+```
+
+La API estará disponible en `http://localhost:3001`.
+
+**Terminal 2 — Aplicación web (Vite)**
+
+```bash
+npm run dev
+```
+
+La aplicación estará disponible en `http://localhost:5173`.
+
+## Páginas de la aplicación
+
+### 1. Planes
+
+Página principal con los planes disponibles del gimnasio.
+
+![Página de planes](docs/capturas/planes.png)
+
+### 2. Horario de clases
+
+Listado de clases del gimnasio, incluyendo la actividad Yoga.
+
+![Horario de clases](docs/capturas/horario.png)
+
+### 3. Detalle de una clase
+
+Información detallada de una clase seleccionada.
+
+![Detalle de una clase](docs/capturas/detalle.png)
+
+### 4. Inicio de sesión
+
+Formulario para acceder como socio o personal del gimnasio.
+
+![Inicio de sesión](docs/capturas/login.png)
+
+### 5. Registro
+
+Formulario para crear una nueva cuenta.
+
+![Registro](docs/capturas/registro.png)
+
+### 6. Panel del personal
+
+Panel privado para crear y eliminar clases del gimnasio.
+
+![Panel del personal](docs/capturas/panel.png)
+
+## Tecnologías utilizadas
+
+- React
+- TypeScript
+- Vite
+- Redux Toolkit
+- RTK Query
+- React Router
+- React Hook Form
+- Zod
+- Vitest
+- Testing Library
+- json-server

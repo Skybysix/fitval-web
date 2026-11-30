@@ -1,28 +1,34 @@
+
 import { createSlice } from "@reduxjs/toolkit";
+import type { User } from "../../app/types";
 
 type AuthState = {
   token: string | null;
+  user: User | null;
 };
 
 const initialState: AuthState = {
   token: null,
+  user: null,
 };
 
 const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    setToken: (state, action) => ({
+    loggedIn: (state, action) => ({
       ...state,
-      token: action.payload,
+      token: action.payload.token,
+      user: action.payload.user,
     }),
-    logout: (state) => ({
+    loggedOut: (state) => ({
       ...state,
       token: null,
+      user: null,
     }),
   },
 });
 
-export const { setToken, logout } = authSlice.actions;
+export const { loggedIn, loggedOut } = authSlice.actions;
 
 export default authSlice.reducer;
