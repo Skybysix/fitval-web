@@ -1,7 +1,21 @@
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
+import { useAppDispatch } from "../../app/hooks";
+import { api } from "../../app/api";
+import { logout } from "../../features/auth/authSlice";
+import { useCurrentUser } from "../../features/auth/useCurrentUser";
 import styles from "./Header.module.css";
 
 export function Header() {
+  const { user } = useCurrentUser();
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    dispatch(logout());
+    dispatch(api.util.resetApiState());
+    navigate("/");
+  }
+
   return (
     <header className={styles.header}>
       <nav className={styles.nav}>
@@ -17,11 +31,33 @@ export function Header() {
           Clases
         </NavLink>
 
+        {user?.role === "staff" && (
+          <NavLink to="/staff">
+            Panel
+          </NavLink>
+        )}
+
         <span className={styles.spacer} />
 
-        <NavLink to="/login">
-          Entrar
-        </NavLink>
+        {!user ? (
+          <NavLink to="/login">
+            Entrar
+          </NavLink>
+        ) : (
+          <>
+            <span className={styles.user}>
+              {user.email} · {user.role === "staff" ? "staff" : "socio"}
+            </span>
+
+            <button
+              type="button"
+              className={styles.logout}
+              onClick={handleLogout}
+            >
+              Salir
+            </button>
+          </>
+        )}
       </nav>
     </header>
   );
