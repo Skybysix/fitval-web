@@ -32,6 +32,14 @@ export const api = createApi({
         return user;
       },
     }),
+        // POST /users
+    register: builder.mutation<User, { email: string; password: string }>({
+      query: (body) => ({
+        url: "/users",
+        method: "POST",
+        body: { ...body, role: "member" },
+      }),
+    }),
   }),
 });
 
@@ -41,4 +49,5 @@ export const {
   useGetClassQuery,
   useGetMeQuery,
   useLazyGetMeQuery,
+  useRegisterMutation,
 } = api;
