@@ -36,3 +36,13 @@ Sí, sigo dentro después de recargar. El token se guarda en localStorage y se r
 6. ¿se ha borrado el Crossfit? Entonces, ProtectedRoute ¿basta para que un socio no pueda borrar clases? ¿Quién tiene que protegerlas de verdad?
 
 Se ha borrado. Con ProtectedRoute no basta, solo protege las rutas de la interfaz. Quien tiene que proteger las clases es el backend, validando la autenticación y los permisos del usuario en cada petición.
+
+## Pregunta 7
+
+7. ¿quién hace que la tabla (y el horario de /classes) muestre la clase nueva? Explícalo con las palabras providesTags e invalidatesTags.
+
+La actualización automática la gestiona RTK Query mediante las etiquetas:
+- providesTags: la consulta getClasses proporciona la etiqueta "Class" cuando obtiene la lista de clases.
+- invalidatesTags: la mutación createClass invalida esa misma etiqueta "Class" cuando crea una clase nueva.
+
+Al invalidarse la etiqueta, RTK Query detecta que hay consultas activas que dependen de ella y vuelve a ejecutarlas automáticamente.

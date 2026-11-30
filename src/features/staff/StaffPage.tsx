@@ -1,14 +1,11 @@
 
 import { useState } from "react";
-import {
-  useDeleteClassMutation,
-  useGetClassesQuery,
-} from "../../app/api";
+import {useDeleteClassMutation, useGetClassesQuery,} from "../../app/api";
 import { getErrorMessage } from "../../app/apiError";
 import { formatDate } from "../../app/format";
 import type { GymClass } from "../../app/types";
 import { Loading } from "../../components/ui/Loading";
-// import { CreateClassForm } from "./CreateClassForm";
+import { CreateClassForm } from "./CreateClassForm";
 import styles from "./StaffPage.module.css";
 
 export function StaffPage() {
@@ -33,7 +30,7 @@ export function StaffPage() {
       <h1>Panel del personal</h1>
 
       <div className={styles.layout}>
-        {/* <CreateClassForm /> */}
+        <CreateClassForm />
 
         <div className={styles.table}>
           {deleteError && (
