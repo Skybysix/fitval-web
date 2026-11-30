@@ -4,7 +4,7 @@ import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAppDispatch } from "../../app/hooks";
 import { useLazyGetMeQuery } from "../../app/api";
-import { setToken } from "./authSlice";
+import { loggedIn } from "./authSlice";
 import { login } from "./authService";
 
 export function LoginPage() {
@@ -23,7 +23,6 @@ export function LoginPage() {
 
     setError("");
 
-    // Comprobar los campos antes de llamar a la API
     if (!email.trim() || !password) {
       setError("Escribe el correo y la contraseña.");
       return;
@@ -32,16 +31,11 @@ export function LoginPage() {
     setSending(true);
 
     try {
-      // 1. Obtener el token
       const token = await login(email, password);
-
-      // 2. Guardar el token en Redux
-      dispatch(setToken(token));
-
-      // 3. Consultar quién es el usuario
       const user = await getMe(token).unwrap();
 
-      // 4. Redirigir según su rol
+      dispatch(loggedIn({ token, user }));
+
       navigate(user.role === "staff" ? "/staff" : "/classes", {
         replace: true,
       });

@@ -1,7 +1,8 @@
+
 import { Link, NavLink, useNavigate } from "react-router";
 import { useAppDispatch } from "../../app/hooks";
 import { api } from "../../app/api";
-import { logout } from "../../features/auth/authSlice";
+import { loggedOut } from "../../features/auth/authSlice";
 import { useCurrentUser } from "../../features/auth/useCurrentUser";
 import styles from "./Header.module.css";
 
@@ -11,7 +12,7 @@ export function Header() {
   const navigate = useNavigate();
 
   function handleLogout() {
-    dispatch(logout());
+    dispatch(loggedOut());
     dispatch(api.util.resetApiState());
     navigate("/");
   }
