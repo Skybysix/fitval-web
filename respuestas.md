@@ -30,3 +30,9 @@ La segunda vez deberían salir 0 peticiones nuevas, si RTK Query conserva en cac
 5. ¿sigues dentro después de recargar? ¿Qué hay guardado en localStorage? ¿Por qué ese token no le serviría a una API de verdad?
 
 Sí, sigo dentro después de recargar. El token se guarda en localStorage y se recupera al iniciar Redux. No serviría para una API real porque es un token simulado, no está firmado ni validado por el backend.
+
+## Pregunta 6
+
+6. ¿se ha borrado el Crossfit? Entonces, ProtectedRoute ¿basta para que un socio no pueda borrar clases? ¿Quién tiene que protegerlas de verdad?
+
+Se ha borrado. Con ProtectedRoute no basta, solo protege las rutas de la interfaz. Quien tiene que proteger las clases es el backend, validando la autenticación y los permisos del usuario en cada petición.
